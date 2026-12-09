@@ -16,6 +16,10 @@
       html += '<a class="lesson-item' + (ready ? '' : ' off') + '" href="#/lesson/' + m.id + '"><span class="n">' + m.id + '</span>' +
         '<span class="t">' + esc(m.title) + '<small>' + esc(m.topic) + '</small></span>' + badge + '</a>';
     });
+    var fr = Storage2.quizResult('final');
+    var fbadge = fr ? '<span class="badge ' + (fr.best / fr.total >= 0.7 ? 'pass' : 'fail') + '">лучший: ' + fr.best + '/' + fr.total + '</span>' : '<span class="badge">не пройден</span>';
+    html += '<div class="module">Итог</div><a class="lesson-item" href="#/final"><span class="n">★</span>' +
+      '<span class="t">Итоговый тест<small>30 вопросов из всех уроков, зачёт от 70%</small></span>' + fbadge + '</a>';
     app.innerHTML = html;
   }
 
@@ -61,6 +65,7 @@
       if (!window.LESSONS[+parts[1]]) return home();
       return Quiz.start(app, +parts[1]);
     }
+    if (parts[0] === 'final') return Quiz.start(app, 'final');
     if (parts[0] === 'cards') return Flashcards.setup(app, parts[1] !== undefined ? +parts[1] : null);
     home();
   }
